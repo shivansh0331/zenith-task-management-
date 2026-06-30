@@ -1,0 +1,32 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  password  String
+  tasks     Task[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Task {
+  id          String   @id @default(uuid())
+  title       String
+  description String   @db.Text
+  priority    String   // 'Low' | 'Medium' | 'High'
+  status      String   // 'Todo' | 'In Progress' | 'Completed'
+  dueDate     String   // Format: YYYY-MM-DD
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  order       Int
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
